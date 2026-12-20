@@ -1,6 +1,6 @@
 # k-archive-seekable
 
-K0299 · 分块随机解压 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0299 · 分块随机解压 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 分块随机解压归档索引，维护有序帧跳表并在任意逻辑偏移执行跨块有界随机读取，拒绝越界与负偏移。
 
@@ -11,7 +11,7 @@ K0299 · 分块随机解压 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import archive_seekable;`：
 
 ```sh
-k add kense-labs/k-archive-seekable --version "^0.1.0"
+k add kense-labs/k-archive-seekable --version "^0.1.1"
 k lock
 k audit
 ```
