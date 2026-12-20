@@ -1,4 +1,4 @@
-namespace core;
+namespace archive_seekable_core;
 
 import std;
 

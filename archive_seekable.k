@@ -1,7 +1,7 @@
 namespace archive_seekable;
 
 import std;
-import .internal.core;
+import .internal.archive_seekable_core;
 
 struct FrameEntry {
     raw_off: i64 = 0,
@@ -50,7 +50,7 @@ fn read_at(idx: SeekIndex&, backing: const u8[:], offset: i64, req_len: i64, out
     let req_end = offset + req_len;
     for i in idx.count {
         let f = idx.frames[i];
-        let lo, hi = core::overlap(offset, req_end, f.log_off, f.log_off + f.log_len);
+        let lo, hi = archive_seekable_core::overlap(offset, req_end, f.log_off, f.log_off + f.log_len);
         if hi > lo {
             let local_st = f.raw_off + (lo - f.log_off);
             let local_en = local_st + (hi - lo);
