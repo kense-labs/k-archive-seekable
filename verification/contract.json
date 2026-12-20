@@ -1,0 +1,8 @@
+{
+  "scope": "分块随机解压归档索引，维护有序帧跳表并在任意逻辑偏移执行跨块有界随机读取，拒绝越界与负偏移。",
+  "domain": "覆盖偏移 0..9 与读取长度 1..4 跨多帧边界及越界读取共 32 组样本。",
+  "mutant": [
+    "if offset < 0 || req_len <= 0 || offset + req_len > idx.total_len {",
+    "if offset < 0 || req_len <= 0 || offset + req_len > idx.total_len + 16 {"
+  ]
+}
