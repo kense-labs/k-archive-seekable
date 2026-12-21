@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-分块随机解压归档索引，维护有序帧跳表并在任意逻辑偏移执行跨块有界随机读取，拒绝越界与负偏移。
+分块随机解压归档索引，维护有序帧跳表并在任意逻辑偏移执行跨块有界随机读取（支持 `add_frame`、`read_at`、`frame_for_offset`、`frame_count`、`total_size`、`validate_index`、`reset_index`），拒绝越界与负偏移。
 
 ## 架构设计
 

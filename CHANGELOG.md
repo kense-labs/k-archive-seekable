@@ -2,6 +2,17 @@
 
 All notable changes to `k-archive-seekable` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `frame_for_offset` to locate the frame containing a logical offset.
+- `frame_count` and `total_size` accessors on `SeekIndex`.
+- `validate_index` to verify all frame bounds against a backing buffer length.
+- `reset_index` to clear a `SeekIndex` for reuse.
+
+### Changed
+- Replaced heap `u8[>..]` buffer in `read_at` with a stack-local `u8[63]` buffer.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

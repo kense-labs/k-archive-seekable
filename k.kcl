@@ -1,6 +1,6 @@
 package {
     name = "archive_seekable"
-    version = "0.1.3"
+    version = "0.2.0"
     license = "MIT"
     edition = "2026"
     description = "K0299 K 分块随机解压 (数据格式与安全 / 归档与压缩)"

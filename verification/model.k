@@ -28,4 +28,13 @@ fn main() {
             n += 1;
         }
     }
+    let meta_ok = archive_seekable::frame_count(idx) == 2 &&
+                  archive_seekable::total_size(idx) == 6 &&
+                  archive_seekable::frame_for_offset(idx, 0) == 0 &&
+                  archive_seekable::frame_for_offset(idx, 4) == 1 &&
+                  archive_seekable::frame_for_offset(idx, 6) == -1 &&
+                  archive_seekable::validate_index(idx, backing.len) == 0 &&
+                  archive_seekable::validate_index(idx, 4) == 2;
+    archive_seekable::reset_index(idx);
+    law(n, true, meta_ok, meta_ok && archive_seekable::frame_count(idx) == 0);
 }
