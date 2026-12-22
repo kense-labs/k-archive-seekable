@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `53b5b3104c31b81573a355316c6dc8089ac8b1f0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `f1d2de490cd8fc165957e4c5ec43e990958dfa31`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为分块随机解压归档索引，维护有序帧跳表并在任意逻辑偏移执行跨块有界随机读取，拒绝越界与负偏移。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 18 个，为假的有 14 个。
+- [独立判据及枚举](model.k) 生成 33 个观察值，期望为真的有 19 个，为假的有 14 个。
 - 输入边界为覆盖偏移 0..9 与读取长度 1..4 跨多帧边界及越界读取共 32 组样本。
-- 契约文件 SHA-256 为 `97e5437281adccb1b6729b744e0d25ade76cbd038e490e2d8d01c4d77f4aeeea`。
+- 契约文件 SHA-256 为 `2568bd4a163982e106b623d261185c9b1950874e478b113e8d00154a2ea312dd`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
-VERDICT: PASS
 states: 65 generated, 33 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=32 Evaluate=32
+VERDICT: PASS
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if offset < 0 || req_len <= 0 || offset + req_len > idx.total_len {` 改为 `if offset < 0 || req_len <= 0 || offset + req_len > idx.total_len + 16 {` 后，第 15 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if offset < 0 || req_len <= 0 || offset + req_len > idx.total_len || req_len > 63 {` 改为 `if offset < 0 || req_len <= 0 || offset + req_len > idx.total_len + 16 || req_len > 63 {` 后，第 15 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
